@@ -1,0 +1,331 @@
+{
+ "aptitude": [
+  {
+   "id": "p2",
+   "cat": "Profit and Loss",
+   "q": "A shirt is sold for Rs. 840 at a 16% loss. Its cost price is:",
+   "options": [
+    "Rs. 900",
+    "Rs. 1000",
+    "Rs. 980",
+    "Rs. 1050"
+   ],
+   "answer": 1,
+   "explain": "SP = 84% of CP, so CP = 840/0.84 = 1000."
+  },
+  {
+   "id": "n2",
+   "cat": "Numbers",
+   "q": "What is the remainder when 2^10 is divided by 7?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "explain": "2^3 = 8 leaves 1, so 2^9 leaves 1 and 2^10 leaves 2."
+  },
+  {
+   "id": "t1",
+   "cat": "Time and Work",
+   "q": "A can do a job in 10 days and B in 15 days. Together they finish in:",
+   "options": [
+    "5 days",
+    "6 days",
+    "7.5 days",
+    "8 days"
+   ],
+   "answer": 1,
+   "explain": "1/10 + 1/15 = 1/6 per day, so 6 days."
+  },
+  {
+   "id": "c1",
+   "cat": "Percentages",
+   "q": "What percent of 80 is 20?",
+   "options": [
+    "20%",
+    "25%",
+    "30%",
+    "40%"
+   ],
+   "answer": 1,
+   "explain": "20/80 x 100 = 25%."
+  },
+  {
+   "id": "r1",
+   "cat": "Dry Run",
+   "q": "What is printed?",
+   "options": [
+    "4",
+    "6",
+    "10",
+    "2"
+   ],
+   "answer": 1,
+   "explain": "Even i in 1..4 are 2 and 4, so s = 6.",
+   "code": "s = 0\nfor i in range(1, 5):\n    if i % 2 == 0:\n        s += i\nprint(s)"
+  },
+  {
+   "id": "s1",
+   "cat": "Data Structures",
+   "q": "A help desk gives every new ticket a number, and agents must always take the oldest unresolved ticket first. The team lead wants adding a ticket and picking the next one to both take constant time, with no searching. Which structure should the system use?",
+   "options": [
+    "Stack",
+    "Queue",
+    "Binary heap",
+    "Binary search tree"
+   ],
+   "answer": 1,
+   "explain": "'Oldest first' means first in, first out, which is a queue. Both operations are O(1). A heap would only be needed if tickets had priorities, and costs O(log n)."
+  },
+  {
+   "id": "s2",
+   "cat": "Data Structures",
+   "q": "A phone directory stores contacts in a table of 1,000 slots using a hash of the name. When two names hash to the same slot, the new contact goes into the next free slot. After many insertions, looking up a missing name becomes very slow because long runs of occupied slots must be scanned. What is the problem and the usual remedy?",
+   "options": [
+    "Primary clustering from linear probing; resize and keep the load factor low",
+    "A stack overflow; increase the recursion limit",
+    "An unbalanced tree; rotate the nodes",
+    "A memory leak; free unused slots"
+   ],
+   "answer": 0,
+   "explain": "Placing collisions in the next free slot is linear probing. Occupied slots form long clusters, so searches get long. Keeping the load factor low (resizing) or using chaining fixes it."
+  },
+  {
+   "id": "s3",
+   "cat": "Data Structures",
+   "q": "A binary search tree is built by inserting the keys 10, 20, 30, 40, 50 in that order, with no balancing. A search for 50 is then performed. How many key comparisons does it take, and what does this show?",
+   "options": [
+    "3; a BST is always balanced",
+    "5; the tree became a chain, so search is O(n)",
+    "1; the root is checked first",
+    "2; half the keys are skipped each time"
+   ],
+   "answer": 1,
+   "explain": "Each key is larger than the previous, so each goes to the right child: 10 > 20 > 30 > 40 > 50 forms a chain. Reaching 50 takes 5 comparisons. Without balancing, worst-case search is O(n)."
+  },
+  {
+   "id": "s4",
+   "cat": "Data Structures",
+   "q": "A game must find the fewest moves for a character to reach an exit in a maze drawn as a grid. Every move costs the same, and any of the four neighbouring cells can be entered. Which approach guarantees the shortest path?",
+   "options": [
+    "Breadth-first search, level by level",
+    "Depth-first search, as deep as possible first",
+    "Binary search over the sorted cells",
+    "A greedy step toward the exit each time"
+   ],
+   "answer": 0,
+   "explain": "BFS visits cells in order of distance from the start, so the first time it reaches the exit is by a shortest path when all moves cost the same. DFS and greedy moves can take long detours."
+  },
+  {
+   "id": "s5",
+   "cat": "Operating Systems",
+   "q": "A server runs many processes with little RAM. CPU use falls to 5% while disk activity is very high, and processes spend most of their time waiting for pages to be loaded. Starting more processes makes it worse. What is happening and what helps?",
+   "options": [
+    "Deadlock; terminate one process",
+    "Thrashing; reduce the number of running processes",
+    "Starvation; raise priorities",
+    "Convoy effect; switch to FCFS"
+   ],
+   "answer": 1,
+   "explain": "Constant paging with low CPU use is thrashing: processes do not have enough frames for their working sets. Lowering the degree of multiprogramming (or adding RAM) helps."
+  },
+  {
+   "id": "s6",
+   "cat": "Operating Systems",
+   "q": "A scheduler runs the process with the shortest remaining burst time and can preempt when a new process arrives. P1, P2 and P3 arrive at t=0 with bursts of 6, 2 and 8 ms. P4 arrives at t=1 with a burst of 3 ms. What is the average waiting time?",
+   "options": [
+    "3.5 ms",
+    "4.75 ms",
+    "4.25 ms",
+    "5 ms"
+   ],
+   "answer": 2,
+   "explain": "P2 runs 0-2 (at t=1 it has 1 ms left, less than P4's 3). P4 runs 2-5, P1 runs 5-11, P3 runs 11-19. Waiting = finish - arrival - burst: P1 5, P2 0, P3 11, P4 1. Total 17, average 17/4 = 4.25."
+  },
+  {
+   "id": "s7",
+   "cat": "Operating Systems",
+   "q": "Two threads each run counter = counter + 1 one thousand times on a shared counter that starts at 0, with no locking. The final value is sometimes below 2000. What is this problem called and how is it fixed?",
+   "options": [
+    "Deadlock; add more threads",
+    "Starvation; lower a priority",
+    "Memory leak; free memory",
+    "Race condition; protect the update with a mutex or an atomic operation"
+   ],
+   "answer": 3,
+   "explain": "The increment is read, add, write. Two threads can read the same value and one update is lost. Making that section mutually exclusive, or using an atomic add, fixes it."
+  },
+  {
+   "id": "s8",
+   "cat": "Operating Systems",
+   "q": "Process A holds a printer and waits for a scanner. Process B holds the scanner and waits for the printer. Neither can continue and neither can be forced to give up its device. Which conditions are clearly present?",
+   "options": [
+    "Mutual exclusion, hold and wait, no preemption, circular wait",
+    "Only mutual exclusion",
+    "Starvation and aging",
+    "Thrashing and paging"
+   ],
+   "answer": 0,
+   "explain": "Each device is used by one process at a time, each process holds one resource while waiting for another, nothing can be taken away, and A waits for B who waits for A. These are the four conditions for deadlock."
+  },
+  {
+   "id": "s9",
+   "cat": "DBMS",
+   "q": "A store's stock table has an item with 10 units. Transaction T1 reads the stock. T2 then updates it to 8 and commits. T1 reads the same item again and sees 8. The database runs at READ COMMITTED. Which anomaly occurred?",
+   "options": [
+    "Dirty read",
+    "Non-repeatable read",
+    "Phantom read",
+    "Lost update"
+   ],
+   "answer": 1,
+   "explain": "T1 read the same row twice and got different values because T2 committed in between. Dirty read would need T1 to see uncommitted data. A phantom needs new rows to appear."
+  },
+  {
+   "id": "s10",
+   "cat": "DBMS",
+   "q": "A table Orders(OrderID, ProductID, ProductName, Qty) has the composite key (OrderID, ProductID). ProductName depends only on ProductID, so the same name repeats on many rows and renaming a product needs many updates. Which normal form is violated, and what is the fix?",
+   "options": [
+    "1NF is violated; split the columns",
+    "3NF only is violated; add an index",
+    "BCNF is satisfied; no change needed",
+    "2NF is violated; move ProductID and ProductName to a separate Product table"
+   ],
+   "answer": 3,
+   "explain": "A non-key attribute depending on only part of a composite key is a partial dependency, which breaks 2NF. Moving ProductID and ProductName into their own table removes the repetition."
+  },
+  {
+   "id": "s11",
+   "cat": "DBMS",
+   "q": "A table Emp(name, dept, salary) is queried by a manager who wants the departments whose average salary is above 50,000, together with that average. Which query is correct?",
+   "options": [
+    "SELECT dept, AVG(salary) FROM Emp WHERE AVG(salary) > 50000 GROUP BY dept",
+    "SELECT dept, AVG(salary) FROM Emp GROUP BY dept HAVING AVG(salary) > 50000",
+    "SELECT dept FROM Emp HAVING dept > 50000",
+    "SELECT dept FROM Emp ORDER BY AVG(salary)"
+   ],
+   "answer": 1,
+   "explain": "WHERE filters individual rows before grouping, so it cannot use an aggregate. HAVING filters groups after GROUP BY."
+  },
+  {
+   "id": "s12",
+   "cat": "DBMS",
+   "q": "A bank transfers 500 from account A to account B using two updates. The system crashes after A is debited but before B is credited. After restart, A is short by 500 and B is unchanged. Which ACID property was violated?",
+   "options": [
+    "Consistency",
+    "Isolation",
+    "Atomicity",
+    "Durability"
+   ],
+   "answer": 2,
+   "explain": "A transaction must happen entirely or not at all. Only half the transfer was kept, so atomicity failed. The recovery system should roll back the partial transaction."
+  },
+  {
+   "id": "s13",
+   "cat": "Networks",
+   "q": "A video call app sends data over a network where an occasional lost packet is acceptable, but delay must stay very low, so waiting to resend lost packets would hurt quality. Which transport protocol suits it, and why?",
+   "options": [
+    "TCP; it guarantees delivery",
+    "UDP; it avoids retransmission delay",
+    "ICMP; it reports errors",
+    "FTP; it transfers files"
+   ],
+   "answer": 1,
+   "explain": "UDP has no retransmission or ordering, so no delay is added while waiting for lost data. Real-time voice and video prefer this."
+  },
+  {
+   "id": "s14",
+   "cat": "Networks",
+   "q": "A company is given the network 192.168.10.0/26 for one office. How many usable host addresses does the network have?",
+   "options": [
+    "64",
+    "30",
+    "126",
+    "62"
+   ],
+   "answer": 3,
+   "explain": "A /26 leaves 32-26 = 6 host bits, so 2^6 = 64 addresses. The network and broadcast addresses are not usable, leaving 62."
+  },
+  {
+   "id": "s15",
+   "cat": "Networks",
+   "q": "A user types a website name in a browser. Before any connection starts, the system must find the server's IP address. Which service does this, and over which transport is it usually carried?",
+   "options": [
+    "DHCP, over TCP",
+    "ARP, over Ethernet",
+    "DNS, usually over UDP port 53",
+    "FTP, over TCP"
+   ],
+   "answer": 2,
+   "explain": "Turning a name into an IP address is DNS, and queries normally use UDP port 53. DHCP assigns addresses to hosts, and ARP maps an IP address to a MAC address."
+  },
+  {
+   "id": "s16",
+   "cat": "Networks",
+   "q": "A client opens a TCP connection to a server. The client sends a SYN and the server replies with a SYN-ACK. What must the client send next to establish the connection, and how many segments does the handshake use in total?",
+   "options": [
+    "FIN; 4 segments",
+    "ACK; 3 segments",
+    "RST; 3 segments",
+    "ACK; 2 segments"
+   ],
+   "answer": 1,
+   "explain": "TCP uses a three-way handshake: SYN, SYN-ACK, then the client's ACK. FIN is used when closing a connection."
+  },
+  {
+   "id": "s17",
+   "cat": "Algorithms",
+   "q": "A function loops i from 1 to n, and inside it loops j from 1 to i, doing constant work each time. If n doubles, roughly how does the running time change?",
+   "options": [
+    "It doubles",
+    "It stays the same",
+    "It quadruples",
+    "It grows by one step"
+   ],
+   "answer": 2,
+   "explain": "The total work is 1 + 2 + ... + n = n(n+1)/2, which is about n^2/2. Doubling n multiplies this by about 4."
+  },
+  {
+   "id": "s18",
+   "cat": "Algorithms",
+   "q": "A cashier must give change for 6 units using coins of 1, 3 and 4, using as few coins as possible. A greedy cashier always takes the largest coin that fits. What happens?",
+   "options": [
+    "Greedy gives 2 coins, which is optimal",
+    "Greedy gives 3 coins (4+1+1) but the best is 2 (3+3), so dynamic programming is needed",
+    "Greedy gives 4 coins",
+    "Change cannot be made"
+   ],
+   "answer": 1,
+   "explain": "Greedy takes 4, then 1, then 1, for 3 coins. But 3+3 uses 2. Greedy is only safe for some coin systems, and a DP over amounts always finds the minimum."
+  },
+  {
+   "id": "s19",
+   "cat": "OOP",
+   "q": "A Shape class has a method area(). Circle and Rectangle extend Shape and each provide their own area(). A list of Shape objects is looped over and area() is called on each, and every object computes its own result. Which concept makes this work?",
+   "options": [
+    "Method overloading",
+    "Runtime polymorphism (dynamic dispatch)",
+    "Encapsulation",
+    "Static binding"
+   ],
+   "answer": 1,
+   "explain": "The version of area() that runs is chosen at runtime from the object's actual class, not the variable's declared type. That is overriding with dynamic dispatch."
+  },
+  {
+   "id": "s20",
+   "cat": "OOP",
+   "q": "A BankAccount class keeps its balance private and exposes only deposit() and withdraw(), which reject invalid amounts. Other classes cannot set the balance directly. Which principle is this?",
+   "options": [
+    "Inheritance",
+    "Method overloading",
+    "Composition",
+    "Encapsulation"
+   ],
+   "answer": 3,
+   "explain": "Hiding the data and allowing changes only through controlled methods is encapsulation, which protects the object's invariants."
+  }
+ ],
+ "coding": []
+}
